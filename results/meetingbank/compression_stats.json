@@ -1,0 +1,14 @@
+{
+  "original_tokens_tiktoken": 2589421,
+  "n_meetings": 862,
+  "llmlingua2_r33": {
+    "compressed_tokens": 846177,
+    "ratio": 3.06,
+    "avg_tokens_per_meeting": 981.6
+  },
+  "noforce_r33": {
+    "compressed_tokens": 771492,
+    "ratio": 3.356,
+    "avg_tokens_per_meeting": 895.0
+  }
+}

@@ -1,0 +1,6 @@
+hf_cache/
+models/
+data/
+*.safetensors
+*.parquet
+__pycache__/

@@ -1,0 +1,74 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Token indices sequence length is longer than the specified maximum sequence length for this model (2904 > 512). Running this sequence through the model will result in indexing errors
+
+=== target rate 0.5 ===
+origin tokens: 2336  compressed: 1148  actual ratio: 2.0x  time: 0.11s
+<div style="display-items center
+ 100px margin-right 10px height:auto align="left">
+ <img/LLMLingua_logo. png alt="LLMLingua align="left">
+
+-grow: 1
+ align="center">LLMLingua Series Deliver Information to LLMs via Prompt
+
+
+
+ align="center">
+ href="https://llmlingua.
+ href="https://aclanthology. org/2023. emnlp-main. 825/
+.. acl-long. 91
+.. findings-acl. 57
+./spaces/microsoft/LLMLingua>LLMLingua
+./
+
+=== target rate 0.33 ===
+origin tokens: 2336  compressed: 699  actual ratio: 3.3x  time: 0.10s
+-items center
+ 100px margin-right 10px height
+/LLMLingua_logo. align="left">
+
+-grow 1
+ Series Deliver Information LLMs Prompt
+
+
+
+
+ href="https://llmlingua.
+..-main. 825
+... 91
+.. findings. 57
+./LLMLingua
+.
+
+
+ https://github./microsoft/LLMLingua/assets/30883354/eb0ea70d-6d4c-4aa7-8977-61f94bb87438
+
+
+ announce release KV cache-centric analysis work, [SCBench., evaluates long-context methods KV cache
+
+=== target rate 0.2 ===
+origin tokens: 2336  compressed: 362  actual ratio: 6.5x  time: 0.10s
+center
+ margin-right 10px height
+/LLMLingua_logo.
+
+-grow 1
+ Series Deliver Information LLMs Prompt
+
+
+
+
+.
+...
+...
+...
+.
+.
+
+
+./LLMLingua/assets/30883354
+
+
+ release KV cache-centric analysis,., evaluates long-context methods KV cache perspective.
+announce release KV cache offloading,., accelerates-context LLM inference retrieval.
+ release. inference, latency pre accuracy!,.., page..
+ LLMLingua integr
