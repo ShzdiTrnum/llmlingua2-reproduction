@@ -52,13 +52,39 @@ hallucinated content — manual inspection found unsupported details in some mod
 ### Compressor speed
 Compressing 862 meetings (~3,000 tokens each) took 124.7 s of compression time (~0.14 s per meeting) on one RTX 6000 Ada.
 
+## Results — LongBench single-document QA (Mistral-7B-v0.1)
+
+750 questions from `THUDM/LongBench`: narrativeqa (200), qasper (200), multifieldqa_en (150), multifieldqa_zh (200).
+Compression: `--target_token 2000` (official setting). Score: official `eval_longbench.py` — first line of the output,
+token-level F1 (jieba for Chinese), macro-average over the 4 tasks.
+
+| Task | Original prompt | LLMLingua-2 (2k target) | Δ |
+|---|---|---|---|
+| narrativeqa | 12.07 | 9.90 | −2.2 |
+| qasper | 25.95 | **28.97** | +3.0 |
+| multifieldqa_en | 38.31 | 35.42 | −2.9 |
+| multifieldqa_zh | **34.96** | 25.84 | −9.1 |
+| **Average** (paper) | **27.82** (24.5) | **25.03** (26.8) | −2.8 |
+| English tasks only | 25.44 | 24.76 | −0.7 |
+
+Average tokens (tiktoken): original 12,581 (paper 14,511), compressed 2,024 (paper 1,967) → 6.2× (paper 7.4×).
+
+**The paper's LongBench finding (compressed > original with Mistral-7B) is not reproduced here.**
+- Most of the gap comes from the Chinese task (−9.1). On the three English tasks the difference is small and mixed
+  (qasper improves; narrativeqa and multifieldqa_en drop). The compressor was trained on English MeetingBank data,
+  which may explain the Chinese drop — a hypothesis, not tested here.
+- The baselines likely differ: original prompts were middle-truncated to fit the 8k context, so our baseline sees up to
+  ~5,800 tokens versus ~2,000 for the compressed prompt. The paper does not state how original prompts were truncated for Mistral-7B.
+- No significance test on LongBench yet; with 150–200 questions per task, differences of 2–3 points may be noise.
+
 ## Deviations from the paper (please read)
 1. **Target LLM access:** the paper's GPT-3.5 tables are not reproduced (paid API). Only the Mistral-7B setting (Table 4) is.
 2. **Context limit:** `--n_max_token` lowered from 8100 to **6400 (QA)** / **6600 (summary)** because Mistral-7B is served with an 8,192-token
    context and its tokenizer produces up to **1.24×** more tokens than tiktoken on MeetingBank. Same limits for every condition.
 3. **LLM backend:** `evaluation/utils.py` was replaced by `patches/utils_vllm.py` (same function names, prompts and sampling: temperature 0,
    top_p 1, seed 42; retries capped at 5). Two runs (full-prompt QA and the ablation) shared the server concurrently, which can slightly alter greedy outputs.
-4. **Not yet done:** LongBench single-doc QA, retraining the compressor, other benchmarks (ZeroSCROLLS, GSM8K, BBH).
+4. **LongBench:** the formatted input file is not in the official repo; it was rebuilt from `THUDM/LongBench` (`scripts/convert_longbench.py`). Original prompts middle-truncated with `--n_max_token 5900` (Mistral/tiktoken token ratio up to 1.37). Compression was run with the vLLM server stopped (GPU memory).
+5. **Not yet done:** retraining the compressor, other benchmarks (ZeroSCROLLS, GSM8K, BBH).
 
 ## Metrics (official code, unchanged)
 - **QA:** model output cut to its first line; after SQuAD-style normalization, a question scores 1 if the gold answer is *contained* in the output.
@@ -73,7 +99,7 @@ Compressing 862 meetings (~3,000 tokens each) took 124.7 s of compression time (
 - Output file names must contain `answer` — the eval scripts derive their list/metrics file names by replacing that word.
 
 ## How to reproduce
-See `scripts/run_meetingbank.sh` (all commands in order), `env/` (exact package versions), `scripts/rescore_truncation.py`.
+See `scripts/run_meetingbank.sh` and `scripts/run_longbench.sh` (all commands in order), `env/` (exact package versions), `scripts/rescore_truncation.py`.
 
 ## Repository contents
 `results/meetingbank/` holds metrics, compression statistics and model outputs (answers/summaries keyed by meeting `idx`).
