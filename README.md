@@ -5,6 +5,8 @@ Independent reproduction of **LLMLingua-2: Data Distillation for Efficient and F
 ([microsoft/LLMLingua](https://github.com/microsoft/LLMLingua), commit `2c6af3f`) and the paper's open-source setting
 (**Table 4: Mistral-7B-v0.1 as the target LLM**), with no paid APIs.
 
+![Paper vs. this reproduction](figures/results_vs_paper.png)
+
 ## Setup
 - 1× NVIDIA RTX 6000 Ada (48 GB), driver 535 (CUDA ≤ 12.2)
 - Compressor: `microsoft/llmlingua-2-xlm-roberta-large-meetingbank` (released checkpoint)
@@ -99,6 +101,8 @@ Average tokens (tiktoken): original 12,581 (paper 14,511), compressed 2,024 (pap
 - Output file names must contain `answer` — the eval scripts derive their list/metrics file names by replacing that word.
 
 ## How to reproduce
+The exact upstream code is included as a git submodule at `third_party/LLMLingua` (commit `2c6af3f`). Clone with `git clone --recursive https://github.com/ShzdiTrnum/llmlingua2-reproduction.git`. The figure is regenerated with `python scripts/plot_results.py`.
+
 See `scripts/run_meetingbank.sh` and `scripts/run_longbench.sh` (all commands in order), `env/` (exact package versions), `scripts/rescore_truncation.py`.
 
 ## Repository contents
